@@ -1,126 +1,258 @@
-/* DEFINICIJA VARIJABLI */
 :root {
-    --primary-color: #2563eb;
-    --secondary-color: #1e40af;
-    --background-color: #f3f4f6;
-    --card-background-color: #ffffff;
-    --text-color: #111827;
-    --danger-color: #dc2626;
-   
+  --primary-color: #2563eb;
+  --secondary-color: #1e40af;
+  --background-color: #f3f4f6;
+  --card-background-color: #ffffff;
+  --text-color: #111827;
+  --muted-color: #6b7280;
+  --danger-color: #dc2626;
+  --danger-hover: #b91c1c;
+  --success-color: #15803d;
+  --border-color: #d1d5db;
 }
 
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
 }
 
-.counter {
-   width: 90%;
-   max-width: 1200px;
-   margin: auto;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .header {
-   background: var(--primary-color);
-   color: var(--card-background-color);
-   padding: 30px 0;
-   margin-bottom: 30px;
+  margin-bottom: 30px;
+  padding: 30px 0;
+  background: var(--primary-color);
+  color: #ffffff;
 }
 
 .header h1 {
-   margin-bottom: 10px;
-   
+  margin-bottom: 10px;
 }
 
 .form-section {
-   background: var(--card-background-color);
-   margin-bottom: 30px;
-   padding: 25px;
-   border-radius: 12px;
-   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  padding: 25px;
+  border-radius: 12px;
+  background: var(--card-background-color);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
-section h2 {
-   margin-bottom: 15px;
-   
+.form-section h2 {
+  margin-bottom: 18px;
 }
+
 .form-group {
-   display: flex;
-   flex-direction: column;
-   margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
 }
 
 label {
-   margin-bottom: 5px;
-   font-weight: bold;
+  margin-bottom: 6px;
+  font-weight: 700;
 }
 
-input, select, textarea {
-   padding: 12px;
-   border: 1px solid #ccc;
-   border-radius: 8px;
-   font-size: 16px;
-
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-color);
 }
 
-.btn-primary {
-   background: var(--primary-color);
-   color: var(--card-background-color);
-   padding: 12px 25px;
-   border: none;
-   border-radius: 8px;
-   cursor: pointer;
-   font-size: 16px;
-   transition: 0.3s ease-in-out;
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary-color);
+  outline: 3px solid rgba(37, 99, 235, 0.15);
 }
 
-.btn-primary:hover {
-   background: var(--secondary-color);
+textarea {
+  resize: vertical;
 }
 
-/* Toolbar */
+.form-actions,
+.card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary,
+.edit-button,
+.delete-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-primary,
+.edit-button {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover,
+.edit-button:hover {
+  background: var(--secondary-color);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: var(--text-color);
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.delete-button {
+  background: var(--danger-color);
+  color: #ffffff;
+}
+
+.delete-button:hover {
+  background: var(--danger-hover);
+}
 
 .toolbar {
-   background: var(--background-color);
-   padding: 15px;
-   border-bottom: 1px solid #ccc;
-   display: flex;
-   gap: 15px;
-   margin-bottom: 20px;
-}
-.toolbar input, .toolbar select {
-  /* flex-grow: 1; */
-  flex: 1;
-
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
 }
 
-/* Grid kartica */
+.records-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+#recordCount {
+  color: var(--muted-color);
+}
+
 .records-grid {
-   display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-   gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
 }
 
-/* footer */
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--card-background-color);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.card p {
+  margin-bottom: 8px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  margin-top: 16px;
+}
+
+.edit-button,
+.delete-button {
+  flex: 1;
+  min-width: 90px;
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.message.success {
+  color: var(--success-color);
+}
+
+.message.error {
+  color: var(--danger-color);
+}
+
+.empty-state {
+  padding: 30px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--muted-color);
+  text-align: center;
+}
+
 .footer {
-   background: var(--text-color);
-   color: var(--card-background-color);
-   text-align: center;
-   padding: 15px 0;
-   margin-top: 40px;
+  margin-top: 40px;
+  padding: 20px;
+  background: var(--text-color);
+  color: #ffffff;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
-   .toolbar {
-       flex-direction: column;
-   }
+  .form-actions,
+  .card-actions,
+  .records-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-button,
+  .delete-button {
+    width: 100%;
+  }
 }

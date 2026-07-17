@@ -1,134 +1,98 @@
 <!DOCTYPE html>
-
 <html lang="hr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-```
-<title>Data Manager</title>
-
-<link rel="stylesheet" href="css/style.css">
-```
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Manager</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <header class="header">
-        <div class="container">
-            <h1>Data Manager</h1>
-            <p>Upravljanje zapisima pomoću JavaScripta i Firebasea</p>
-        </div>
-    </header>
+  <header class="header">
+    <div class="container">
+      <h1>Data Manager</h1>
+      <p>Upravljanje zapisima pomoću JavaScripta i Firebase Realtime Database</p>
+    </div>
+  </header>
 
-```
-<main class="container">
+  <main class="container">
     <section class="form-section">
-        <h2>Novi zapis</h2>
+      <h2 id="formTitle">Novi zapis</h2>
+      <form id="recordForm">
+        <input type="hidden" id="recordId">
 
-        <form id="recordForm">
-            <div class="form-group">
-                <label for="title">Naslov:</label>
-                <input
-                    type="text"
-                    id="title"
-                    name="title"
-                    placeholder="Unesite naslov"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="category">Kategorija:</label>
-                <select id="category" name="category" required>
-                    <option value="">Odaberite kategoriju</option>
-                    <option value="ostalo">Ostalo</option>
-                    <option value="proizvod">Proizvod</option>
-                    <option value="usluga">Usluga</option>
-                    <option value="projekt">Projekt</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="date">Datum:</label>
-                <input
-                    type="date"
-                    id="date"
-                    name="date"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="status">Status:</label>
-                <select id="status" name="status" required>
-                    <option value="">Odaberite status</option>
-                    <option value="aktivan">Aktivan</option>
-                    <option value="neaktivan">Neaktivan</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="description">Opis:</label>
-                <textarea
-                    id="description"
-                    name="description"
-                    rows="5"
-                    placeholder="Unesite opis"
-                ></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Spremi zapis
-            </button>
-        </form>
-    </section>
-
-    <section class="toolbar">
-        <input
-            type="search"
-            id="search"
-            name="search"
-            placeholder="Pretraži zapise..."
-            aria-label="Pretraži zapise"
-        >
-
-        <select
-            id="filter"
-            name="filter"
-            aria-label="Filtriraj zapise prema kategoriji"
-        >
-            <option value="sve">Sve kategorije</option>
-            <option value="ostalo">Ostalo</option>
-            <option value="proizvod">Proizvod</option>
-            <option value="usluga">Usluga</option>
-            <option value="projekt">Projekt</option>
-        </select>
-    </section>
-
-    <section id="records" class="records-section">
-        <h2>Zapis</h2>
-
-        <div id="recordsList" class="records-grid">
-            <!-- DINAMICKI SADRZAJ -->
+        <div class="form-group">
+          <label for="title">Naziv</label>
+          <input type="text" id="title" placeholder="Unesite naziv" required>
         </div>
+
+        <div class="form-group">
+          <label for="category">Kategorija</label>
+          <select id="category" required>
+            <option value="Ostalo">Ostalo</option>
+            <option value="Proizvod">Proizvod</option>
+            <option value="Usluga">Usluga</option>
+            <option value="Projekt">Projekt</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Datum</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" required>
+            <option value="Aktivan">Aktivan</option>
+            <option value="Neaktivan">Neaktivan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Opis</label>
+          <textarea id="description" rows="5" placeholder="Opis zapisa"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitButton">Dodaj projekt</button>
+          <button type="button" class="btn-secondary hidden" id="cancelEditButton">Odustani</button>
+        </div>
+      </form>
+      <p id="message" class="message" aria-live="polite"></p>
     </section>
-</main>
-<footer class="footer">
-    &copy; 2026 Data Manager
-</footer>
 
+    <section class="toolbar" aria-label="Pretraživanje i filtriranje">
+      <input type="search" id="search" placeholder="Pretraži zapise...">
+      <select id="filter">
+        <option value="Sve">Sve kategorije</option>
+        <option value="Ostalo">Ostalo</option>
+        <option value="Proizvod">Proizvod</option>
+        <option value="Usluga">Usluga</option>
+        <option value="Projekt">Projekt</option>
+      </select>
+      <select id="statusFilter">
+        <option value="Sve">Svi statusi</option>
+        <option value="Aktivan">Aktivan</option>
+        <option value="Neaktivan">Neaktivan</option>
+      </select>
+    </section>
 
+    <section>
+      <div class="records-heading">
+        <h2>Zapisi</h2>
+        <span id="recordCount">0 zapisa</span>
+      </div>
+      <section id="records" class="records-grid" aria-live="polite"></section>
+      <p id="emptyState" class="empty-state hidden">Nema zapisa koji odgovaraju odabranim kriterijima.</p>
+    </section>
+  </main>
 
-<!-- Firebase app -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-<!-- Firebase database -->  
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-<!-- firebase konfiguracija -->
-<script src="js/firebase-config.js"></script>
+  <footer class="footer">&copy; 2026 Data Manager</footer>
 
-<script src="js/script.js"></script>
-
-
+  <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

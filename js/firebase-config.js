@@ -1,11 +1,7 @@
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAJDPkCxj9bL7V26CiorNVDtk2NEf6BRdA",
   authDomain: "git-javascript-ponavljanje.firebaseapp.com",
+  databaseURL: "https://git-javascript-ponavljanje-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "git-javascript-ponavljanje",
   storageBucket: "git-javascript-ponavljanje.firebasestorage.app",
   messagingSenderId: "1083013614298",
@@ -13,7 +9,5 @@ const firebaseConfig = {
   measurementId: "G-P939D1KQTV"
 };
 
-//Pokretanje Firebase aplikacije
 firebase.initializeApp(firebaseConfig);
-//Kreiranje firestore baze
-const db = firebase.firestore();
+const db = firebase.database();
