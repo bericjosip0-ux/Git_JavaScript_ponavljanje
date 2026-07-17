@@ -89,6 +89,33 @@
 
   <footer class="footer">&copy; 2026 Data Manager</footer>
 
+  <!-- Skočni prozor za potvrdu brisanja -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-overlay" data-close-modal="confirm"></div>
+    <div class="modal-content modal-danger">
+      <div class="modal-icon" aria-hidden="true">!</div>
+      <h2 id="confirmModalTitle">Potvrda brisanja</h2>
+      <p>Želite li sigurno obrisati ovaj zapis?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelDeleteButton">Odustani</button>
+        <button type="button" class="delete-button" id="confirmDeleteButton">Obriši</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skočni prozor nakon uspješne radnje -->
+  <div id="successModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-overlay" data-close-modal="success"></div>
+    <div class="modal-content modal-success">
+      <div class="modal-icon" aria-hidden="true">✓</div>
+      <h2 id="successModalTitle">Uspjeh</h2>
+      <p id="successModalMessage">Radnja je uspješno izvršena.</p>
+      <div class="modal-actions single-action">
+        <button type="button" class="btn-primary" id="closeSuccessModalButton">U redu</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/12.16.0/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>

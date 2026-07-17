@@ -24,3 +24,9 @@ U Firebase Console pod `Realtime Database > Regeln` postavite sadržaj datoteke 
 
 Repozitorij:
 https://github.com/bericjosip0-ux/Git_JavaScript_ponavljanje.git
+
+
+## Skočni prozori
+- Nakon dodavanja prikazuje se potvrda da je projekt uspješno dodan.
+- Prije brisanja prikazuje se potvrda brisanja.
+- Nakon brisanja prikazuje se potvrda da je zapis uspješno obrisan.

@@ -10,6 +10,14 @@ const statusFilter = document.getElementById("statusFilter");
 const recordCount = document.getElementById("recordCount");
 const emptyState = document.getElementById("emptyState");
 const message = document.getElementById("message");
+const confirmModal = document.getElementById("confirmModal");
+const successModal = document.getElementById("successModal");
+const successModalMessage = document.getElementById("successModalMessage");
+const confirmDeleteButton = document.getElementById("confirmDeleteButton");
+const cancelDeleteButton = document.getElementById("cancelDeleteButton");
+const closeSuccessModalButton = document.getElementById("closeSuccessModalButton");
+
+let pendingDeleteId = null;
 
 let records = [];
 
@@ -31,6 +39,39 @@ function showMessage(text, type = "success") {
     message.textContent = "";
     message.className = "message";
   }, 3500);
+}
+
+function openModal(modal) {
+  modal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+
+  const firstButton = modal.querySelector("button");
+  if (firstButton) firstButton.focus();
+}
+
+function closeModal(modal) {
+  modal.classList.add("hidden");
+
+  if (confirmModal.classList.contains("hidden") && successModal.classList.contains("hidden")) {
+    document.body.classList.remove("modal-open");
+  }
+}
+
+function showSuccessModal(text) {
+  successModalMessage.textContent = text;
+  openModal(successModal);
+}
+
+function openDeleteModal(id) {
+  pendingDeleteId = id;
+  openModal(confirmModal);
+}
+
+function closeDeleteModal() {
+  pendingDeleteId = null;
+  confirmDeleteButton.disabled = false;
+  confirmDeleteButton.textContent = "Obriši";
+  closeModal(confirmModal);
 }
 
 function getFormRecord() {
@@ -135,7 +176,7 @@ form.addEventListener("submit", async (event) => {
       showMessage("Zapis je uspješno uređen.");
     } else {
       await addRecord(record);
-      showMessage("Projekt je uspješno dodan.");
+      showSuccessModal("Projekt je uspješno dodan.");
     }
 
     resetForm();
@@ -160,21 +201,44 @@ recordsContainer.addEventListener("click", async (event) => {
   }
 
   if (button.classList.contains("delete-button")) {
-    const confirmed = window.confirm("Želite li sigurno obrisati ovaj zapis?");
-    if (!confirmed) return;
-
-    button.disabled = true;
-
-    try {
-      await deleteRecord(id);
-      if (recordIdInput.value === id) resetForm();
-      showMessage("Zapis je uspješno obrisan.");
-    } catch (error) {
-      console.error("Greška pri brisanju:", error);
-      showMessage(`Brisanje nije uspjelo: ${error.message}`, "error");
-      button.disabled = false;
-    }
+    openDeleteModal(id);
   }
+});
+
+confirmDeleteButton.addEventListener("click", async () => {
+  if (!pendingDeleteId) return;
+
+  const id = pendingDeleteId;
+  confirmDeleteButton.disabled = true;
+  confirmDeleteButton.textContent = "Brisanje...";
+
+  try {
+    await deleteRecord(id);
+    if (recordIdInput.value === id) resetForm();
+    closeDeleteModal();
+    showSuccessModal("Zapis je uspješno obrisan.");
+  } catch (error) {
+    console.error("Greška pri brisanju:", error);
+    closeDeleteModal();
+    showMessage(`Brisanje nije uspjelo: ${error.message}`, "error");
+  }
+});
+
+cancelDeleteButton.addEventListener("click", closeDeleteModal);
+closeSuccessModalButton.addEventListener("click", () => closeModal(successModal));
+
+document.querySelectorAll("[data-close-modal]").forEach((overlay) => {
+  overlay.addEventListener("click", () => {
+    if (overlay.dataset.closeModal === "confirm") closeDeleteModal();
+    if (overlay.dataset.closeModal === "success") closeModal(successModal);
+  });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  if (!confirmModal.classList.contains("hidden")) closeDeleteModal();
+  if (!successModal.classList.contains("hidden")) closeModal(successModal);
 });
 
 cancelEditButton.addEventListener("click", resetForm);
